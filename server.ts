@@ -25,10 +25,19 @@ import type { AssistantMode, ChatbotRoleId, GeminiChatModelId, LanguageCode } fr
 
 const PORT = Number(process.env.PORT || 3000);
 
+class MissingApiKeyError extends Error {
+  constructor() {
+    super(
+      'GEMINI_API_KEY is not set on the server. Configure GEMINI_API_KEY to enable Gemini AI features.',
+    );
+    this.name = 'MissingApiKeyError';
+  }
+}
+
 function getAiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is not configured on the server.');
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY' || apiKey === 'YOUR_GEMINI_API_KEY') {
+    throw new MissingApiKeyError();
   }
   return new GoogleGenAI({
     apiKey,
@@ -38,6 +47,10 @@ function getAiClient(): GoogleGenAI {
       },
     },
   });
+}
+
+function isMissingApiKeyError(err: unknown): boolean {
+  return err instanceof MissingApiKeyError;
 }
 
 function isValidLanguage(lang: unknown): lang is LanguageCode {
@@ -72,19 +85,28 @@ function isPaidTierOrQuotaError(message: string): boolean {
   );
 }
 
-function formatApiFailure(err: unknown, modelName: string): { status: number; message: string; requiresBillingKey: boolean } {
+function formatApiFailure(err: unknown, modelName: string): { status: number; message: string; requiresBillingKey: boolean; missingApiKey: boolean } {
   const raw = extractReadableError(err);
+  if (isMissingApiKeyError(err)) {
+    return {
+      status: 503,
+      requiresBillingKey: false,
+      missingApiKey: true,
+      message: raw,
+    };
+  }
   if (isPaidTierOrQuotaError(raw)) {
     return {
       status: 402,
       requiresBillingKey: true,
+      missingApiKey: false,
       message: `${modelName} requires a billing-enabled Gemini API key or higher quota. Please select a billing-enabled API key in Settings > Secrets, or switch to Gemini 4 Hydrogen for standard chat.`,
     };
   }
   if (isTransientError(err)) {
-    return { status: 503, requiresBillingKey: false, message: raw };
+    return { status: 503, requiresBillingKey: false, missingApiKey: false, message: raw };
   }
-  return { status: 500, requiresBillingKey: false, message: raw };
+  return { status: 500, requiresBillingKey: false, missingApiKey: false, message: raw };
 }
 
 function isTransientError(err: unknown): boolean {
@@ -121,7 +143,9 @@ async function startServer() {
   app.use(express.json({ limit: '25mb' }));
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, hasApiKey: Boolean(process.env.GEMINI_API_KEY) });
+    const key = process.env.GEMINI_API_KEY?.trim();
+    const hasApiKey = Boolean(key && key !== 'MY_GEMINI_API_KEY' && key !== 'YOUR_GEMINI_API_KEY');
+    res.json({ ok: true, hasApiKey });
   });
 
   // 1. Existing FarmVoice Voice-First Assistant Route
@@ -267,8 +291,11 @@ async function startServer() {
       });
     } catch (err: unknown) {
       const message = extractReadableError(err);
+      const missingApiKey = isMissingApiKeyError(err);
       console.error('/api/chat error:', message);
-      return res.status(isTransientError(err) ? 503 : 500).json({ error: message });
+      return res
+        .status(missingApiKey || isTransientError(err) ? 503 : 500)
+        .json({ error: message, missingApiKey });
     }
   });
 
@@ -354,7 +381,11 @@ async function startServer() {
       console.error('/api/specialist-chat error:', failure.message);
       return res
         .status(failure.status)
-        .json({ error: failure.message, requiresBillingKey: failure.requiresBillingKey });
+        .json({
+          error: failure.message,
+          requiresBillingKey: failure.requiresBillingKey,
+          missingApiKey: failure.missingApiKey,
+        });
     }
   });
 
@@ -447,7 +478,11 @@ async function startServer() {
       console.error('/api/images error:', failure.message);
       return res
         .status(failure.status)
-        .json({ error: failure.message, requiresBillingKey: failure.requiresBillingKey });
+        .json({
+          error: failure.message,
+          requiresBillingKey: failure.requiresBillingKey,
+          missingApiKey: failure.missingApiKey,
+        });
     }
   });
 
@@ -509,7 +544,11 @@ async function startServer() {
       console.error('/api/videos error:', failure.message);
       return res
         .status(failure.status)
-        .json({ error: failure.message, requiresBillingKey: failure.requiresBillingKey });
+        .json({
+          error: failure.message,
+          requiresBillingKey: failure.requiresBillingKey,
+          missingApiKey: failure.missingApiKey,
+        });
     }
   });
 
@@ -550,8 +589,11 @@ async function startServer() {
       return res.json({ text: transcript });
     } catch (err: unknown) {
       const message = extractReadableError(err);
+      const missingApiKey = isMissingApiKeyError(err);
       console.error('/api/transcribe error:', message);
-      return res.status(isTransientError(err) ? 503 : 500).json({ error: message });
+      return res
+        .status(missingApiKey || isTransientError(err) ? 503 : 500)
+        .json({ error: message, missingApiKey });
     }
   });
 
@@ -605,8 +647,11 @@ async function startServer() {
       return res.json({ audioBase64, mimeType });
     } catch (err: unknown) {
       const message = extractReadableError(err);
+      const missingApiKey = isMissingApiKeyError(err);
       console.error('/api/tts error:', message);
-      return res.status(isTransientError(err) ? 503 : 500).json({ error: message });
+      return res
+        .status(missingApiKey || isTransientError(err) ? 503 : 500)
+        .json({ error: message, missingApiKey });
     }
   });
 
@@ -714,8 +759,9 @@ async function startServer() {
             audio: { data: payload.audio, mimeType: 'audio/pcm;rate=16000' },
           });
         } else if (typeof payload.text === 'string' && payload.text.trim().length > 0) {
-          session.sendRealtimeInput({
-            text: payload.text.trim(),
+          session.sendClientContent({
+            turns: [{ role: 'user', parts: [{ text: payload.text.trim() }] }],
+            turnComplete: true,
           });
         }
       } catch (err) {

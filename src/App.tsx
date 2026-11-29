@@ -217,7 +217,9 @@ function FarmVoiceWorkspace({
 
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data?.error || t.apiErrorFallback);
+          const err = new Error(data?.error || t.apiErrorFallback) as Error & { missingApiKey?: boolean };
+          err.missingApiKey = Boolean(data?.missingApiKey);
+          throw err;
         }
 
         const assistantMsg: ChatMessage = {
@@ -264,8 +266,10 @@ function FarmVoiceWorkspace({
         if (shouldAutoRead && assistantMsg.speechText) {
           void speakText(assistantMsg.speechText, curLang, assistantMsg.id);
         }
-      } catch {
-        setChatError(t.apiErrorFallback);
+      } catch (err: unknown) {
+        const missingKey =
+          typeof err === 'object' && err !== null && 'missingApiKey' in err && Boolean((err as { missingApiKey?: boolean }).missingApiKey);
+        setChatError(missingKey && err instanceof Error ? err.message : t.apiErrorFallback);
         setVoiceStatus('idle');
       }
     },
@@ -297,7 +301,9 @@ function FarmVoiceWorkspace({
       });
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data?.error || t.apiErrorFallback);
+        const err = new Error(data?.error || t.apiErrorFallback) as Error & { missingApiKey?: boolean };
+        err.missingApiKey = Boolean(data?.missingApiKey);
+        throw err;
       }
 
       const assistantMsg: ChatMessage = {
@@ -327,8 +333,10 @@ function FarmVoiceWorkspace({
       if (shouldAutoRead && assistantMsg.speechText) {
         void speakText(assistantMsg.speechText, curLang, assistantMsg.id);
       }
-    } catch {
-      setChatError(t.apiErrorFallback);
+    } catch (err: unknown) {
+      const missingKey =
+        typeof err === 'object' && err !== null && 'missingApiKey' in err && Boolean((err as { missingApiKey?: boolean }).missingApiKey);
+      setChatError(missingKey && err instanceof Error ? err.message : t.apiErrorFallback);
       setVoiceStatus('idle');
     }
   }, [setVoiceStatus, speakText]);

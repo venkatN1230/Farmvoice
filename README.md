@@ -62,12 +62,15 @@
 
 ```text
 ├── server.ts                  # Express server, Vite middleware, REST endpoints & /live WebSocket bridge
+├── Dockerfile                 # Multi-stage/production container build for FarmVoice
+├── docker-compose.yml         # One-command container startup on port 3000
+├── .dockerignore              # Excludes node_modules, build outputs, and local secrets
 ├── index.html                 # App entry HTML & metadata
 ├── metadata.json              # App title, description, microphone permissions & capabilities
 ├── firebase-blueprint.json    # Firestore data schema & entity definitions
 ├── firestore.rules            # Firestore security rules
 ├── eslint.config.mjs          # ESLint config for Firestore security rules
-├── .env.example               # Environment variable template
+├── .env.example               # Environment variable template (optional)
 └── src/
     ├── App.tsx                # Workspace router, FarmVoice state & FirebaseProvider integration
     ├── main.tsx               # React root wrapped with ErrorBoundary
@@ -103,36 +106,51 @@
 
 ## Getting Started
 
-### Prerequisites
-- **Node.js** 20+
-- A **Gemini API key** (`GEMINI_API_KEY`) configured in environment variables / Secrets.
-- *(Optional)* Your own Firebase project configuration in `firebase-applet-config.json` if deploying outside the provisioned environment.
+### Quick Start with Docker (Recommended)
+Start FarmVoice with one command—no `.env` file or secret keys required to open and explore the app:
 
-### 1. Install Dependencies
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:3000** in your browser.
+- The main screen, 6-language interface, offline **Quick Tips**, **3D Machinery Inspector**, and **Harvest Run 3D** game run out of the box without any API keys.
+- To enable Gemini AI chat, live voice, and media studio features, optionally pass `GEMINI_API_KEY`:
+  ```bash
+  GEMINI_API_KEY="YOUR_GEMINI_API_KEY" docker compose up --build
+  ```
+
+### Run Without Docker (Node.js)
+#### Prerequisites
+- **Node.js** 20+
+- *(Optional)* A **Gemini API key** (`GEMINI_API_KEY`) for AI endpoints (if unset, the app boots normally and displays a `"GEMINI_API_KEY is not set"` notice when an AI feature is triggered).
+
+#### 1. Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
-Copy `.env.example` to `.env` and fill in your server-side key:
+#### 2. Configure Environment Variables (Optional)
+Copy `.env.example` to `.env` if you want to provide a Gemini API key:
 ```bash
 cp .env.example .env
 ```
 
 ```env
-GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+PORT="3000"
+GEMINI_API_KEY="MY_GEMINI_API_KEY"
 APP_URL="http://localhost:3000"
 ```
 
 > **Note on Paid-Tier Models**: Features powered by `gemini-nano-banana-2.1` (Media Studio image creation/editing), `gemini-omni-1.2-flash` (image-to-video animation), `gemini-4-neon`, and `gemini-4-carbon` require a billing-enabled Gemini API key with sufficient quota. Standard chat (`gemini-4-hydrogen` / `gemini-3.1-flash-lite`) works with standard keys.
 
-### 3. Run Locally (Development)
+#### 3. Run Locally (Development)
 ```bash
 npm run dev
 ```
 The Express + Vite server listens on `http://localhost:3000` (including the `/live` WebSocket endpoint).
 
-### 4. Build & Run in Production
+#### 4. Build & Run in Production
 ```bash
 npm run build
 npm start
