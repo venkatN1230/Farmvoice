@@ -1,0 +1,213 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account profile isolated per Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ml", "ta", "te", "kn", "hi", "en"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "SavedConversation": {
+      "title": "Saved Conversation",
+      "description": "Metadata summary for a user conversation across voice assistant or specialist chat.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ml", "ta", "te", "kn", "hi", "en"]
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "modelId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "lastSnippet": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "title", "language", "mode", "modelId", "messageCount", "lastSnippet", "createdAt", "updatedAt"]
+    },
+    "ConversationMessage": {
+      "title": "Conversation Message",
+      "description": "Individual turn stored inside a user's conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "modelUsed": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "conversationId", "role", "text", "createdAt"]
+    },
+    "StudioAsset": {
+      "title": "Studio Asset Metadata",
+      "description": "Metadata log for generated/edited images or animated videos (without raw media blobs).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["1:1", "16:9", "9:16", "4:3"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "kind", "prompt", "model", "aspectRatio", "createdAt"]
+    },
+    "GameScore": {
+      "title": "Harvest Run 3D Score",
+      "description": "Public farm simulation game leaderboard entry without PII.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "score": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "cropsIrrigated": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "playerName", "score", "level", "cropsIrrigated", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/SavedConversation" },
+      "description": "User saved conversation sessions."
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ConversationMessage" },
+      "description": "Ordered chat message turns inside a conversation."
+    },
+    "/users/{userId}/studio_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/StudioAsset" },
+      "description": "Metadata log of AI image and video creations."
+    },
+    "/leaderboard/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "High-score entries for the 3D Harvest Run farm simulation."
+    }
+  }
+}

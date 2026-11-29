@@ -1,0 +1,6 @@
+{
+  "name": "FarmVoice",
+  "description": "Multilingual, voice-first AI agricultural machinery assistant helping Indian farmers select, understand, operate, and maintain farm equipment.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
