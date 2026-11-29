@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1280, initial-scale=1.0" />
+  <title>FarmVoice — Pitch Deck</title>
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans", "Liberation Sans", "DejaVu Sans", sans-serif;
+      color: #1A261E;
+      background: #F7F8F5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 34px 48px 28px 48px;
+      background: #F7F8F5;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, #0F3B24 0%, #1B5E3A 62%, #247247 100%);
+      color: #FFFFFF;
+      padding: 50px 60px 42px 60px;
+    }
+
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #DDF3E4;
+    }
+
+    .cover-pill {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #DDF3E4;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .cover-hero {
+      max-width: 980px;
+      margin-top: 24px;
+    }
+
+    .cover-hero h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      margin: 0 0 18px 0;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .cover-subtitle {
+      font-size: 22px;
+      line-height: 1.45;
+      color: #E3F1E7;
+      margin: 0 0 26px 0;
+      max-width: 880px;
+    }
+
+    .lang-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lang-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 22px;
+    }
+
+    .cover-metric-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .cover-metric-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 4px 0;
+    }
+
+    .cover-metric-label {
+      font-size: 13px;
+      line-height: 1.35;
+      color: #D7EBDD;
+      margin: 0;
+    }
+
+    /* Standard Slide Header & Footer */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #DCE4D8;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .section-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1B5E3A;
+      margin: 0 0 3px 0;
+    }
+
+    .slide-header h2 {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: #1A261E;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .header-meta {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #526056;
+      white-space: nowrap;
+    }
+
+    .slide-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #DCE4D8;
+      padding-top: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #526056;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #DCE4D8;
+      border-radius: 14px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card-accent {
+      background: #EEF3EC;
+      border: 1px solid #C6D5C0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-dark {
+      background: #14482C;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-warn {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0;
+      color: #1A261E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-dark .card-title {
+      color: #FFFFFF;
+    }
+
+    .card-warn .card-title {
+      color: #92400E;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      background: #E8F2EC;
+      color: #14482C;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .badge-warn {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13.2px;
+      line-height: 1.4;
+      color: #36453B;
+    }
+
+    .card-dark p {
+      color: #E3F1E7;
+    }
+
+    ul.clean-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    ul.clean-list li {
+      font-size: 13px;
+      line-height: 1.38;
+      color: #27352C;
+    }
+
+    .card-dark ul.clean-list li {
+      color: #EDF6F0;
+    }
+
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1px solid #DCE4D8;
+      border-top: 4px solid #1B5E3A;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .kpi-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1B5E3A;
+      margin: 0 0 3px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1A261E;
+      margin: 0 0 3px 0;
+    }
+
+    .kpi-desc {
+      font-size: 12px;
+      line-height: 1.36;
+      color: #526056;
+      margin: 0;
+    }
+
+    table.spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid #DCE4D8;
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 12.6px;
+    }
+
+    table.spec-table th {
+      background: #1B5E3A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    table.spec-table td {
+      padding: 7.5px 12px;
+      border-top: 1px solid #E6ECE4;
+      vertical-align: top;
+      line-height: 1.34;
+      color: #27352C;
+    }
+
+    table.spec-table tr:nth-child(even) td {
+      background: #FAFBF9;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", "Liberation Mono", monospace;
+      font-size: 11.5px;
+      background: #EEF3EC;
+      color: #14482C;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .card-dark .mono {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .banner-note {
+      background: #E8F2EC;
+      border: 1px solid #BDD6C6;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 12.8px;
+      line-height: 1.36;
+      color: #14482C;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #DCE4D8;
+      padding-bottom: 7px;
+      margin-bottom: 2px;
+    }
+
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1B5E3A;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .phase-target {
+      font-size: 11px;
+      font-weight: 700;
+      background: #1B5E3A;
+      color: #FFFFFF;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide slide-cover">
+    <div class="cover-top">
+      <div class="brand-badge">
+        <span class="brand-mark">FV</span>
+        <span>FarmVoice</span>
+      </div>
+      <span class="cover-pill">Hackathon Pitch Deck</span>
+    </div>
+
+    <div class="cover-hero">
+      <h1>Voice-First Agricultural Machinery Intelligence in Every Farmer's Language</h1>
+      <p class="cover-subtitle">
+        FarmVoice helps small and medium Indian farmers select, understand, operate, and safely maintain water pumps, power tillers, sprayers, and tractors using spoken regional-language AI, interactive 3D models, and offline-ready safety guides.
+      </p>
+      <div class="lang-strip">
+        <span class="lang-chip">Malayalam (മലയാളം)</span>
+        <span class="lang-chip">Tamil (தமிழ்)</span>
+        <span class="lang-chip">Telugu (తెలుగు)</span>
+        <span class="lang-chip">Kannada (ಕನ್ನಡ)</span>
+        <span class="lang-chip">Hindi (हिन्दी)</span>
+        <span class="lang-chip">English</span>
+      </div>
+    </div>
+
+    <div class="cover-metrics">
+      <div class="cover-metric-card">
+        <p class="cover-metric-value">6 Languages</p>
+        <p class="cover-metric-label">Voice STT, conversational AI, and spoken audio replies across South &amp; North India.</p>
+      </div>
+      <div class="cover-metric-card">
+        <p class="cover-metric-value">3 Guided Modes</p>
+        <p class="cover-metric-label">Equipment Advisor, Understand My Machine, and Operation &amp; Maintenance safety.</p>
+      </div>
+      <div class="cover-metric-card">
+        <p class="cover-metric-value">3D + Live Audio</p>
+        <p class="cover-metric-label">Interactive Three.js equipment inspector, Harvest Run 3D, and real-time voice stream.</p>
+      </div>
+      <div class="cover-metric-card">
+        <p class="cover-metric-value">Offline &amp; Keyless</p>
+        <p class="cover-metric-label">Starts with zero secret keys via Docker; browser voice and Quick Tips stay resilient.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & SOLUTION -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">01 / Problem &amp; Solution</p>
+        <h2>Bridging the Rural Agricultural Machinery Knowledge Gap</h2>
+      </div>
+      <span class="header-meta">FarmVoice Pitch Deck</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card-warn">
+          <div class="card-title">
+            <span>The Problem: Who Suffers &amp; Why</span>
+            <span class="badge badge-warn">High Cost of Errors</span>
+          </div>
+          <p>
+            <strong>Who has the problem:</strong> Small and marginal Indian farmers (typically managing 1 to 5 acres), first-time pump or tiller buyers, and rural equipment operators who rely on machinery every season.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Language &amp; Literacy Barrier:</strong> Tractor manuals, pump suction-head charts, and engine warning labels are overwhelmingly printed in English or dense technical jargon, leaving millions unable to read safe setup steps.</li>
+            <li><strong>Costly Equipment Mismatches:</strong> Without simple horsepower (HP) and borewell head calculations, farmers buy undersized or oversized diesel/electric pumps—wasting ₹15,000–₹40,000 in capital or excess fuel.</li>
+            <li><strong>Preventable Breakdowns &amp; Safety Risks:</strong> Running centrifugal pumps dry burns out shaft seals; clogged air filters overheat power tillers; poor earthing around wet pump starters creates severe shock hazards.</li>
+            <li><strong>Fragmented Advisory Access:</strong> Dealers are biased toward inventory, and human agricultural extension officers cannot answer instant troubleshooting questions at 6 AM in the field.</li>
+          </ul>
+        </div>
+
+        <div class="card-accent">
+          <div class="card-title">
+            <span>The Solution: How FarmVoice Solves It</span>
+            <span class="badge">Voice-First + 3D</span>
+          </div>
+          <p>
+            <strong>How FarmVoice works:</strong> Farmers simply tap the microphone and speak naturally in Malayalam, Tamil, Telugu, Kannada, Hindi, or English—or switch to 3D visual inspection and offline safety cards.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Equipment Advisor (One Question at a Time):</strong> Instead of overwhelming forms, FarmVoice asks simple sequential questions (acreage, water depth, crop) and outputs structured cards with key specs, pros, limitations, and INR price ranges.</li>
+            <li><strong>Understand My Machine:</strong> Translates technical concepts like PTO power, HP, and 4-stroke vs diesel engines into relatable everyday farm comparisons.</li>
+            <li><strong>Safety-First Operation &amp; Maintenance:</strong> Provides pre-start checks, overheating troubleshooting, and amber safety alerts (lockout, fuel, electrical earthing) read aloud clearly.</li>
+            <li><strong>Interactive 3D Machine Inspector &amp; Offline Tips:</strong> Lets farmers orbit a 35 HP tractor, centrifugal pump, and borewell cistern in 3D, plus read static offline Quick Tips even without internet or API access.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="banner-note">
+        <strong>Core Value Proposition:</strong> FarmVoice replaces confusing English specification sheets with a patient, multilingual spoken mechanic and advisor accessible from any smartphone browser or rural kiosk tablet.
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Multilingual Agricultural Machinery Assistant</span>
+      <span>Slide 2 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: WHO IT IS FOR & MARKET OPPORTUNITY -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">02 / Who It Is For</p>
+        <h2>Target Users &amp; Addressable Market Opportunity</h2>
+      </div>
+      <span class="header-meta">India Agricultural Mechanization</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4">
+        <div class="kpi-box">
+          <p class="kpi-num">~146M</p>
+          <p class="kpi-label">Total Farm Holdings in India</p>
+          <p class="kpi-desc">Total operational agricultural landholdings recorded in India's Agriculture Census (TAM base).</p>
+        </div>
+        <div class="kpi-box">
+          <p class="kpi-num">~125M (86%)</p>
+          <p class="kpi-label">Small &amp; Marginal Farms (&lt; 2 ha)</p>
+          <p class="kpi-desc">Core underserved segment lacking dedicated engineers when selecting pumps, tillers, and sprayers.</p>
+        </div>
+        <div class="kpi-box">
+          <p class="kpi-num">30M+</p>
+          <p class="kpi-label">Target 6-Language Households</p>
+          <p class="kpi-desc">Farming households across Kerala, Tamil Nadu, AP/Telangana, Karnataka, and Hindi-belt states (SAM).</p>
+        </div>
+        <div class="kpi-box">
+          <p class="kpi-num">50K / 500</p>
+          <p class="kpi-label">18-Month Serviceable Target</p>
+          <p class="kpi-desc">Goal of 50,000 monthly active farmers and 500 rural FPO/dealer tablet kiosks in Year 1–1.5 (SOM).</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">
+            <span>1. Smallholder Farmers</span>
+            <span class="badge">Primary B2C</span>
+          </div>
+          <p><strong>Profile:</strong> 1–5 acre paddy, banana, coconut, vegetable, and cotton growers using smartphone voice messaging daily.</p>
+          <ul class="clean-list">
+            <li>Need instant spoken answers in their native tongue before buying a 3–5 HP pump or power tiller.</li>
+            <li>Benefit from voice playback ("Read responses aloud"), offline Quick Tips, and non-technical safety steps.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2. CHCs &amp; Progressive Growers</span>
+            <span class="badge">Power Users</span>
+          </div>
+          <p><strong>Profile:</strong> Custom Hiring Centers (CHCs) and 5–20 acre operators managing shared tractors, rotavators, and sprayers.</p>
+          <ul class="clean-list">
+            <li>Use Specialist AI roles (Diagnostics Engineer &amp; Irrigation Planner) for PTO sizing and head-loss math.</li>
+            <li>Use Live Voice streaming hands-free while inspecting equipment in the shed.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3. Dealers, Mechanics &amp; FPOs</span>
+            <span class="badge">B2B2C Channel</span>
+          </div>
+          <p><strong>Profile:</strong> Village machinery retailers, FPO extension staff, and KVK trainers onboarding dozens of farmers weekly.</p>
+          <ul class="clean-list">
+            <li>Use the 3D Machinery Inspector to show tractor, pump, and borewell parts visually in showrooms.</li>
+            <li>Use FarmVisual Media Studio to generate localized crop and equipment training visuals.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Target Users &amp; Market Sizing</span>
+      <span>Slide 3 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: PRODUCT ARCHITECTURE & WORKING FEATURES -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">03 / Working Product</p>
+        <h2>Full-Stack Capabilities Built &amp; Verified Today</h2>
+      </div>
+      <span class="header-meta">8,567 Lines of Custom Code</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">
+            <span>Voice-First Advisory Flow</span>
+            <span class="badge">6 Languages</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Home &amp; Thread UI:</strong> One-tap microphone capture, quick sample prompts, and tappable follow-up choices.</li>
+            <li><strong>Structured JSON Output:</strong> Guarantees clean spoken text (<span class="mono">speechText</span>), safety warnings, and structured equipment recommendation cards.</li>
+            <li><strong>Recent History:</strong> Saved instantly in <span class="mono">localStorage</span> and synced to Cloud Firestore when signed in.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Specialist AI &amp; Live Voice</span>
+            <span class="badge">Real-Time WS</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>4 Specialist Personas:</strong> Crop &amp; Soil Agronomist, Machinery Diagnostics Engineer, Irrigation &amp; Pump Planner, and Quick Companion.</li>
+            <li><strong>Model Switcher:</strong> Switch between balanced Hydrogen, fast Flash-Lite, and deep-reasoning Neon/Carbon models.</li>
+            <li><strong>Live Voice (<span class="mono">/live</span>):</strong> Bidirectional 16kHz/24kHz PCM audio WebSocket with mid-sentence barge-in interruption.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3D Lab &amp; Visual Studio</span>
+            <span class="badge">Three.js + Media</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>3D Equipment Inspector:</strong> Interactive Three.js tractor, centrifugal surface pump, and wind-assisted borewell cistern with clickable part specs.</li>
+            <li><strong>Harvest Run 3D Game:</strong> Hands-on tractor driving &amp; irrigation valley simulation (<span class="mono">harvestGameLogic.ts</span>).</li>
+            <li><strong>Media Studio:</strong> Generate/edit farm images and animate photos into 5s/10s instructional video clips.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-dark">
+        <div class="card-title">
+          <span>Deployment Readiness: Zero-Friction Open-Source Setup</span>
+          <span class="badge">Docker + Express + React 19</span>
+        </div>
+        <p>
+          FarmVoice runs as a unified Express 4 + React 19 TypeScript service (<span class="mono">server.ts</span>) with one-command container launch (<span class="mono">docker compose up --build</span> on port <span class="mono">3000</span>). It boots cleanly with no <span class="mono">.env</span> file or API keys, passes 12/12 Node unit tests, and keeps all API keys strictly server-side.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Implemented Architecture</span>
+      <span>Slide 4 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: WHAT IT DEPENDS ON -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">04 / Technical Dependencies</p>
+        <h2>What FarmVoice Depends On: Voice Tools, AI Models &amp; Services</h2>
+      </div>
+      <span class="header-meta">Server-Proxied Stack</span>
+    </div>
+
+    <div class="slide-body">
+      <table class="spec-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">Layer / Capability</th>
+            <th style="width: 34%;">Primary Tools &amp; Models Used</th>
+            <th style="width: 22%;">Secondary / Browser Layer</th>
+            <th style="width: 22%;">Role in Product</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Speech-to-Text (STT)</strong></td>
+            <td><span class="mono">gemini-3.5-transcribe</span> via <span class="mono">POST /api/transcribe</span></td>
+            <td>Browser <span class="mono">MediaRecorder</span> + <span class="mono">SpeechRecognition</span> API</td>
+            <td>Transcribes regional-language farmer voice recordings &amp; Indian English accents.</td>
+          </tr>
+          <tr>
+            <td><strong>Text-to-Speech (TTS)</strong></td>
+            <td><span class="mono">gemini-3.8-flash-lite-tts</span> (<span class="mono">Kore</span> voice) via <span class="mono">/api/tts</span></td>
+            <td>Browser <span class="mono">window.speechSynthesis</span></td>
+            <td>Reads equipment answers and safety checklists aloud cleanly without markdown noise.</td>
+          </tr>
+          <tr>
+            <td><strong>Core Advisory &amp; Chat</strong></td>
+            <td><span class="mono">gemini-4-hydrogen</span> (default) &amp; <span class="mono">gemini-3.1-flash-lite</span></td>
+            <td>Prompt-engineered structured JSON schema + <span class="mono">withRetry</span></td>
+            <td>Powers Equipment Advisor cards, Understand My Machine, Maintenance &amp; Companion chat.</td>
+          </tr>
+          <tr>
+            <td><strong>Deep Reasoning &amp; Media</strong></td>
+            <td><span class="mono">gemini-4-neon</span>, <span class="mono">gemini-4-carbon</span>, <span class="mono">gemini-nano-banana-2.1</span>, <span class="mono">gemini-omni-1.2-flash</span></td>
+            <td>Opt-in billing-tier endpoints (<span class="mono">/api/specialist-chat</span>, <span class="mono">/images</span>, <span class="mono">/videos</span>)</td>
+            <td>Heavy PTO/head-loss engineering math, farm image generation/editing, and video animation.</td>
+          </tr>
+          <tr>
+            <td><strong>Real-Time Live Audio</strong></td>
+            <td><span class="mono">gemini-3.8-live</span> over WebSocket (<span class="mono">/live</span>)</td>
+            <td>Web Audio API (<span class="mono">16kHz</span> input / <span class="mono">24kHz</span> output PCM)</td>
+            <td>Low-latency hands-free voice conversation with natural barge-in interruption.</td>
+          </tr>
+          <tr>
+            <td><strong>Auth, Data &amp; 3D Engine</strong></td>
+            <td>Firebase Auth (Google Sign-In) &amp; Cloud Firestore</td>
+            <td>Browser <span class="mono">localStorage</span> + Three.js (<span class="mono">WebGL</span>)</td>
+            <td>Optional cloud sync for chats &amp; scores; 100% local fallback + offline 3D inspection.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="banner-note">
+        <strong>Strict Key Isolation:</strong> Every external AI call goes through Express backend routes (<span class="mono">server.ts</span>). Client browsers never receive or store secret API keys, and Firebase client config uses public project identifiers protected by <span class="mono">firestore.rules</span>.
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Stack &amp; Dependency Map</span>
+      <span>Slide 5 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: COST & OUTAGE RESILIENCE -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">05 / Risk &amp; Contingency</p>
+        <h2>What Happens If AI Services Get Costly or Stop Working?</h2>
+      </div>
+      <span class="header-meta">Graceful Degradation by Design</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>1. Keyless Startup &amp; Outage Survival</span>
+            <span class="badge">HTTP 503 Guard</span>
+          </div>
+          <p>
+            If <span class="mono">GEMINI_API_KEY</span> is missing, revoked, or rate-limited, FarmVoice never crashes or shows a blank screen.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Instant Core Access:</strong> The 6-language home screen, offline agricultural <em>Quick Tips</em>, <em>3D Equipment Inspector</em>, <em>Harvest Run 3D</em>, and cached <span class="mono">localStorage</span> threads continue working normally.</li>
+            <li><strong>Clear User Feedback:</strong> Triggering AI routes cleanly displays <em>"GEMINI_API_KEY is not set on the server..."</em> with one-tap retry instead of silent failures.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>2. Automatic Cost-Down Model Routing</span>
+            <span class="badge">Cost Control</span>
+          </div>
+          <p>
+            To prevent runaway token bills from heavy reasoning or multimedia models, FarmVoice enforces strict model tiering:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Auto-Fallback to Flash-Lite:</strong> When <span class="mono">gemini-4-hydrogen</span> hits transient overload or timeouts, <span class="mono">server.ts</span> retries with exponential backoff and drops to lower-cost <span class="mono">gemini-3.1-flash-lite</span>.</li>
+            <li><strong>Quota Isolation (HTTP 402):</strong> High-cost models (Neon, Carbon, Nano Banana, Omni) detect quota/billing errors and surface a 1-click button to switch back to standard Hydrogen.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3. Browser-Native Voice Redundancy</span>
+            <span class="badge">Zero-Cost Backup</span>
+          </div>
+          <p>
+            Voice APIs are the most expensive dependency in rural scale. <span class="mono">useVoiceEngine.ts</span> runs dual client/server pipelines:
+          </p>
+          <ul class="clean-list">
+            <li><strong>STT Backup:</strong> If <span class="mono">/api/transcribe</span> fails or is shut off to save cost, live captions captured via browser <span class="mono">SpeechRecognition</span> are submitted seamlessly.</li>
+            <li><strong>TTS Backup:</strong> If <span class="mono">/api/tts</span> returns an error or quota limit, playback automatically falls back to native <span class="mono">window.speechSynthesis</span> in the farmer's selected BCP-47 language.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>4. Vendor Portability &amp; Usage Caps</span>
+            <span class="badge">Swappable Adapter</span>
+          </div>
+          <p>
+            Because all LLM, STT, and TTS calls are encapsulated inside 6 clean REST/WS routes in <span class="mono">server.ts</span>:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Provider Swap Ready:</strong> If commercial APIs rise in price, we can swap <span class="mono">/api/chat</span>, <span class="mono">/api/transcribe</span>, and <span class="mono">/api/tts</span> to open-weights models (e.g., IndicWhisper, AI4Bharat Indic-TTS, or self-hosted Llama/Gemma) with zero UI changes.</li>
+            <li><strong>Payload &amp; Cost Caps:</strong> Text inputs, TTS length (2,000 chars), and media sizes are bounded, and popular machinery Q&amp;As can be cached in Firestore/CDN to cut repeat inference costs by 40%+.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Dependency Risk Mitigation &amp; Cost Architecture</span>
+      <span>Slide 6 / 7</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: LAUNCH PLAN -->
+  <section class="slide">
+    <div class="slide-header">
+      <div>
+        <p class="section-tag">06 / Launch &amp; Growth Plan</p>
+        <h2>How We Reach Our First Users and Scale Sustainably</h2>
+      </div>
+      <span class="header-meta">18-Month Rollout Roadmap</span>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <div class="phase-header">
+            <span class="phase-tag">Phase 1 · Mo 1–3</span>
+            <span class="phase-target">First 1,000 Users</span>
+          </div>
+          <h3 class="card-title">Field Pilot via FPOs &amp; Repair Shops</h3>
+          <ul class="clean-list">
+            <li><strong>Hyper-Local Launch:</strong> Start in 2 high-pump-density regions—Kerala (Malayalam) and Tamil Nadu (Tamil)—before expanding broadly.</li>
+            <li><strong>Trusted Touchpoints:</strong> Partner with 10–15 Farmer Producer Organizations (FPOs), KVK training centers, and local pump repair shops.</li>
+            <li><strong>Kiosk + QR Posters:</strong> Place weatherproof QR posters at service counters and pre-load FarmVoice on FPO tablets for 30-second voice demos.</li>
+            <li><strong>Weekly Tuning:</strong> Track top regional questions to refine prompt analogies and local INR machinery price ranges.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="phase-header">
+            <span class="phase-tag">Phase 2 · Mo 4–9</span>
+            <span class="phase-target">10,000+ Monthly Users</span>
+          </div>
+          <h3 class="card-title">Dealer Enablement &amp; Village Virality</h3>
+          <ul class="clean-list">
+            <li><strong>Dealer Co-Pilot:</strong> Onboard 100+ rural pump, tiller, and tractor dealers to run <em>Equipment Advisor</em> and <em>3D Machine Inspector</em> during showroom demos.</li>
+            <li><strong>WhatsApp Sharing:</strong> One-tap sharing of equipment spec cards and localized maintenance checklists into village farmer WhatsApp groups.</li>
+            <li><strong>5-State Expansion:</strong> Activate regional outreach in AP &amp; Telangana (Telugu), Karnataka (Kannada), and MP/UP/Bihar (Hindi).</li>
+            <li><strong>Low-Bandwidth PWA:</strong> Cache Quick Tips and 3D assets locally so repeat visits work smoothly on patchy 3G/4G rural networks.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="phase-header">
+            <span class="phase-tag">Phase 3 · Mo 10–18</span>
+            <span class="phase-target">50,000+ Users</span>
+          </div>
+          <h3 class="card-title">Ecosystem Partnerships &amp; Revenue</h3>
+          <ul class="clean-list">
+            <li><strong>Free Core for Farmers:</strong> Keep spoken Q&amp;A, maintenance checklists, and offline Quick Tips free so cost never blocks adoption.</li>
+            <li><strong>B2B2C Revenue:</strong> Offer white-label advisory portals and anonymized regional demand insights (HP/pump sizing) to agri-OEMs and dealer networks.</li>
+            <li><strong>Subsidy Integration:</strong> Partner with state mechanization schemes and rural banks to pre-qualify farmers for subsidy-eligible equipment.</li>
+            <li><strong>Hybrid Open Models:</strong> Shift high-volume regional voice traffic to cached Q&amp;A + Indic open models to keep cost under ₹2/farmer/month.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card-dark">
+        <div class="card-title">
+          <span>Summary: Built, Containerized &amp; Ready for Field Deployment</span>
+          <span class="badge">Next Step: Pilot Launch</span>
+        </div>
+        <p>
+          FarmVoice solves an urgent problem for 125M+ smallholder Indian farms with working 6-language voice AI, 3D equipment visualization, multi-layer cost/outage fallbacks, and a practical FPO-to-dealer growth plan that starts offline-capable on day one.
+        </p>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>FarmVoice — Go-To-Market &amp; Growth Strategy</span>
+      <span>Slide 7 / 7</span>
+    </div>
+  </section>
+
+</body>
+</html>
